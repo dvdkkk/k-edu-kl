@@ -11,13 +11,21 @@ import {
   CompanyInfo
 } from '../types';
 
+export const GOOGLE_SHEET_CONFIG = {
+  spreadsheetUrl:
+    import.meta.env.VITE_GOOGLE_SHEET_URL ||
+    "https://docs.google.com/spreadsheets/d/1qGjGea8cKHfza8-TKSY7KCivIjKYZiRngCgSWeMZ2OA/export?format=csv&gid=0",
+  sheetName: "시트1",
+  cell: "D8"
+};
+
 export const COURSE_SUMMARY: CourseSummary = {
   badge: "2025 KDT 취업률 85%",
   campus: "2025 KDT 취업률 85%",
   title: "생성형AI × Java\n풀스택 개발 부트캠프",
   courseTitle: "현업에서 바로 통하는 자바 풀스택 & 생성형AI 서비스개발 실무 프로젝트 완성",
   capacity: "25명",
-  duration: "[7기]11/9, [8기]12/21",
+  duration: "개강1 : 26-12-28[6개월]\n개강2 : 27-03-15[6개월]",
   schedule: "09:00~17:50 (월-금) ㅣ 6개월과정",
   originalPrice: "9,493,000원",
   discountedPrice: "0 ~ 40만원",

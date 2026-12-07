@@ -1,5 +1,6 @@
-import React from 'react';
-import { COURSE_SUMMARY } from '../data/bootcampData';
+import React, { useEffect, useState } from 'react';
+import { COURSE_SUMMARY, GOOGLE_SHEET_CONFIG } from '../data/bootcampData';
+import { fetchGoogleSheetCell } from '../utils/googleSheetSchedule';
 import aiChipBg from '../assets/images/ai_chip_original_bg_1785136173674.jpg';
 import { ScrollReveal } from './ScrollReveal';
 import {
@@ -23,6 +24,31 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onOpenCalculator }) => {
+  const [liveDuration, setLiveDuration] = useState<string>(COURSE_SUMMARY.duration);
+
+  useEffect(() => {
+    if (!GOOGLE_SHEET_CONFIG.spreadsheetUrl) return;
+
+    let isMounted = true;
+    fetchGoogleSheetCell(
+      GOOGLE_SHEET_CONFIG.spreadsheetUrl,
+      GOOGLE_SHEET_CONFIG.sheetName,
+      GOOGLE_SHEET_CONFIG.cell
+    )
+      .then((cellValue) => {
+        if (isMounted && cellValue) {
+          setLiveDuration(cellValue);
+        }
+      })
+      .catch(() => {
+        // Fallback to COURSE_SUMMARY.duration on network/permission error
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   return (
     <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden w-full max-w-full">
       {/* AI Chip Tech Background Image & Edge Blending */}
@@ -108,7 +134,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onOpenApplication, onO
                   </div>
                   <div>
                     <span className="text-xs font-medium text-gray-400 block">개강일정</span>
-                    <span className="text-sm font-bold text-white">{COURSE_SUMMARY.duration}</span>
+                    <span className="text-sm font-bold text-white whitespace-pre-line">{liveDuration}</span>
                   </div>
                 </div>
 
