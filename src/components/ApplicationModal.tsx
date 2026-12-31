@@ -25,7 +25,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({ isOpen, onCl
 
     const payload = new FormData();
     payload.append('_form_id', 'ee110c3cb093d6f9d02358c9d71896e9');
-    payload.append('course', '생성형AI × Java 풀스택 개발 부트캠프');
+    payload.append('course', '엔터프라이즈 Java 풀스택 AI 서비스 개발 (LLM·RAG)');
     payload.append('name', formData.name);
     payload.append('phone', formData.phone);
     payload.append('email', formData.email || '-');
@@ -185,7 +185,7 @@ export const ApplicationModal: React.FC<ApplicationModalProps> = ({ isOpen, onCl
             </h3>
 
             <p className="text-xs text-gray-300 leading-relaxed mb-6 max-w-sm mx-auto">
-              <strong className="text-[#c5a47e]">{formData.name}</strong> 님, 한국정보교육원 생성형AI × Java 풀스택 부트캠프 교육문의가 정상적으로 접수되었습니다.
+              <strong className="text-[#c5a47e]">{formData.name}</strong> 님, 한국정보교육원 엔터프라이즈 Java 풀스택 AI 서비스 개발 (LLM·RAG) 교육문의가 정상적으로 접수되었습니다.
             </p>
 
             <div className="p-4 bg-[#181a22] rounded-xl text-left border border-white/10 mb-6 space-y-2 text-xs text-gray-300">

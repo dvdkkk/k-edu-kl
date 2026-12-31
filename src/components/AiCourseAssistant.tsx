@@ -6,7 +6,7 @@ export const AiCourseAssistant: React.FC<{ onOpenApplication: () => void }> = ({
   const [messages, setMessages] = useState<Array<{ sender: 'bot' | 'user'; text: string }>>([
     {
       sender: 'bot',
-      text: '안녕하세요! 한국정보교육원 생성형AI × Java 풀스택 부트캠프 AI 상담원입니다. 과정 자격, 커리큘럼, 국비 지원금 등 무엇이든 물어보세요!'
+      text: '안녕하세요! 한국정보교육원 엔터프라이즈 Java 풀스택 AI 서비스 개발 (LLM·RAG) AI 상담원입니다. 과정 자격, 커리큘럼, 국비 지원금 등 무엇이든 물어보세요!'
     }
   ]);
   const [input, setInput] = useState('');

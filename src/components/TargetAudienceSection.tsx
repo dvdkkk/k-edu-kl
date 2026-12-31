@@ -51,7 +51,7 @@ export const TargetAudienceSection: React.FC = () => {
             </h2>
             <p className="mt-3 text-base sm:text-lg text-gray-300 font-medium leading-relaxed">
               비전공자부터 실무 포트폴리오를 완성하고 싶은 분까지,<br className="hidden sm:inline" />
-              생성형 AI × Java 풀스택 과정으로 확실한 IT 취업 로드맵을 선사합니다.
+              엔터프라이즈 Java 풀스택 AI 서비스 개발 (LLM·RAG) 과정으로 확실한 IT 취업 로드맵을 선사합니다.
             </p>
           </div>
         </ScrollReveal>

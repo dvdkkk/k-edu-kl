@@ -9,7 +9,7 @@ interface FastInquirySectionProps {
 
 export const FastInquirySection: React.FC<FastInquirySectionProps> = () => {
   const [formData, setFormData] = useState({
-    courseName: '(한정교)자바 풀스택 & 생성형AI 서비스개발 기업 프로젝트 완성',
+    courseName: '(한정교)엔터프라이즈 Java 풀스택 AI 서비스 개발 (LLM·RAG)',
     name: '',
     age: '',
     phone: '',
